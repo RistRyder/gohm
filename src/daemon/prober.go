@@ -1,4 +1,4 @@
-package gohm
+package main
 
 import (
 	"time"

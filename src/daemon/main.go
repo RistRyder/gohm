@@ -9,8 +9,6 @@ import (
 	"os/signal"
 	"strings"
 	"time"
-
-	gohm "github.com/ristryder/gohm/src"
 )
 
 func main() {
@@ -22,7 +20,7 @@ func main() {
 
 	ctx := context.Background()
 
-	monitor, monitorErr := gohm.NewMonitor(*probeInterval, *usePriveleged)
+	monitor, monitorErr := NewMonitor(*probeInterval, *usePriveleged)
 	if monitorErr != nil {
 		log.Fatal(monitorErr)
 	}
@@ -33,7 +31,7 @@ func main() {
 		log.Printf("monitoring host %s\n", host)
 	}
 
-	server, serverErr := gohm.NewServer(monitor, *port)
+	server, serverErr := NewServer(monitor, *port)
 	if serverErr != nil {
 		log.Fatal(serverErr)
 	}

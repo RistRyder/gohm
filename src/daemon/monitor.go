@@ -1,4 +1,4 @@
-package gohm
+package main
 
 import (
 	"context"
@@ -66,7 +66,7 @@ func NewMonitor(probeInterval time.Duration, usePriveleged bool) (*Monitor, erro
 	return &Monitor{
 		probeInterval: probeInterval,
 		hosts:         make(map[string]bool),
-		updateChannel: make(chan *probing.Statistics),
+		updateChannel: make(chan *probing.Statistics, 32),
 		usePriveleged: usePriveleged,
 	}, nil
 }
